@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>測試你的AI江湖人物是甚麼？</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <img src="image/Advantech_logo_std.png" alt="Advantech Logo">
+        </div>
+
+        <!-- Banner 區域 -->
+        <div class="banner-placeholder">
+            <!-- 預留 800x150px 的 banner 空位 -->
+            <img src="image/banner.png" alt="Banner" class="banner-image">
+        </div>
+
+        <!-- 主標題與副標 -->
+        <div class="header">
+            <h1 class="main-title">測試你的AI江湖人物是甚麼？</h1>
+            <p class="description">
+                邊緣江湖風起雲湧，AI 武林群雄並起。<br>
+                面對高通 AI Hub 這本「武林秘笈」，你是已通曉心法的大師，還是初出江湖的俠客？<br>
+                完成這 3 招測驗，領取你的專屬練功心法（教學影片: 【從零打造Edge AI應用】實戰Qualcomm Dragonwing 開發套件AOM-2721 Dev Kit，快速部署AI專案）！
+            </p>
+        </div>
+
+        <!-- 問卷區域 -->
+        <div id="quiz-section" class="quiz-section">
+            <!-- 進度指示器 -->
+            <div class="progress-indicator">
+                <span class="progress-text">問題 <span id="current-question">1</span> / 3</span>
+            </div>
+
+            <!-- Q1 -->
+            <div id="question-1" class="question-block active">
+                <h3 class="question-title">Q1：目前導入 AI 的進展？</h3>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="0" required>
+                        <span>尚未開始，正在了解市場</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="1" required>
+                        <span>已進行 PoC，尚未部署到正式產品</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="2" required>
+                        <span>已部署於部分產品中</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="3" required>
+                        <span>已部署並優化多次，成為標準流程</span>
+                    </label>
+                </div>
+                <button type="button" class="next-btn" onclick="nextQuestion(2)">下一題</button>
+            </div>
+
+            <!-- Q2 -->
+            <div id="question-2" class="question-block hidden">
+                <h3 class="question-title">Q2：您在 AI 專案中的角色？</h3>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="1" required>
+                        <span>評估與管理（PM / 主管）</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="2" required>
+                        <span>技術研究與整合（工程師 / 技術主管）</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="3" required>
+                        <span>模型開發與測試（AI / ML 工程師）</span>
+                    </label>
+                </div>
+                <button type="button" class="next-btn" onclick="nextQuestion(3)">下一題</button>
+            </div>
+
+            <!-- Q3 -->
+            <div id="question-3" class="question-block hidden">
+                <h3 class="question-title">Q3：導入 AI 時的最大挑戰？</h3>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="1" required>
+                        <span>缺乏 AI 人才或內部經驗</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="1" required>
+                        <span>不確定該用哪種硬體平台</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="2" required>
+                        <span>SDK 操作與整合不順暢</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="3" required>
+                        <span>整合已完成，效能仍可優化</span>
+                    </label>
+                </div>
+                <button type="button" class="next-btn" onclick="submitQuiz()">查看結果</button>
+            </div>
+        </div>
+
+        <!-- 表單區域（收集名單） -->
+        <div id="form-section" class="form-section hidden">
+            <h2 class="form-title">填寫資料領取專屬教學影片</h2>
+            <form id="user-form">
+                <div class="form-group">
+                    <label for="name">姓名 <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">公司名稱 <span class="required">*</span></label>
+                    <input type="text" id="company" name="company" required>
+                </div>
+                <button type="submit" class="submit-btn">送出並查看結果</button>
+                <p class="privacy-notice">送出回答表示您同意研華蒐集您的個人資料，請參考<a href="https://www.advantech.com/zh-tw/legal/privacy" target="_blank">研華隱私權政策說明</a></p>
+            </form>
+        </div>
+
+        <!-- 結果區域 -->
+        <div id="result-section" class="result-section hidden">
+            <h2 class="result-title">測驗結果</h2>
+            <div class="result-content">
+                <div class="result-header">
+                    <div class="character-image-placeholder">
+                        <!-- 預留 200x200px 的角色圖片空位 -->
+                        <img id="character-image" src="" alt="角色圖片" class="character-image">
+                    </div>
+                    <h3 id="result-character" class="result-character"></h3>
+                </div>
+                <p id="result-description" class="result-description"></p>
+                <a href="https://connect.advantech.com/videos/details/%E3%80%90%E5%BE%9E%E9%9B%B6%E6%89%93%E9%80%A0edge-ai%E9%82%8A%E7%B7%A3%E3%80%91%E5%AF%A6%E6%88%B0qualcomm-dragonwing-%E9%96%8B%E7%99%BC%E5%A5%97%E4%BB%B6%EF%BC%8C%E5%BF%AB%E9%80%9F%E9%83%A8%E7%BD%B2ai%E5%B0%88%E6%A1%88" 
+                   target="_blank" 
+                   class="video-btn">觀看影片</a>
+                <p class="video-description">【從零打造Edge AI應用】實戰Qualcomm Dragonwing 開發套件AOM-2721 Dev Kit<br>，快速部署AI專案</p>
+                
+                <!-- 800x800px 圖片空位 -->
+                <div class="additional-image-placeholder">
+                    <a href="https://connect.advantech.com/videos/details/%E3%80%90%E5%BE%9E%E9%9B%B6%E6%89%93%E9%80%A0edge-ai%E9%82%8A%E7%B7%A3%E3%80%91%E5%AF%A6%E6%88%B0qualcomm-dragonwing-%E9%96%8B%E7%99%BC%E5%A5%97%E4%BB%B6%EF%BC%8C%E5%BF%AB%E9%80%9F%E9%83%A8%E7%BD%B2ai%E5%B0%88%E6%A1%88" target="_blank">
+                        <img id="result-additional-image" src="" alt="額外圖片" class="additional-image">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
